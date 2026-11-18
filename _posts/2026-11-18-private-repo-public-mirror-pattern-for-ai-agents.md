@@ -2,7 +2,7 @@
 layout: post
 title: "A Private Repo, a Public Mirror: Keeping AI Agent Conversations Out of Your Open Source Project"
 categories: blog
-date: 2026-11-18 12:00:00 +0000
+date: 2026-11-18T00:00:00Z
 tags: [AI, github-copilot, agentic-ai, open-source, workflow]
 excerpt_separator: <!--more-->
 grammar_checked: true
