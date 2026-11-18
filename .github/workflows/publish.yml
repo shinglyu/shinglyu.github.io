@@ -18,6 +18,7 @@ on:
           - "traditional-chinese-medicine-volume-1-quick-reference.md"
           - "five-elements-interactive-reference.md"
           - "temporary-camera-android-app.md"
+          - "private-repo-public-mirror-pattern-for-ai-agents.md"
       run_mode:
         description: 'Select steps to execute'
         required: true
