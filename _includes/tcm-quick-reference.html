@@ -70,12 +70,64 @@
       main { padding: 1rem .8rem 2rem; }
       table { min-width: 48rem; }
     }
+    @page {
+      size: A4;
+      margin: 12mm 11mm;
+    }
     @media print {
-      .app-toolbar { position: static; box-shadow: none; }
-      .toolbar-links, .search-row, .search-help, .search-status { display: none; }
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        color: #202a33;
+        font-family: "Noto Sans CJK TC", "Noto Sans CJK SC", "Microsoft JhengHei", sans-serif;
+        font-size: 9pt;
+        line-height: 1.35;
+        margin: 0;
+      }
+      .app-toolbar { display: none !important; }
       main { max-width: none; padding: 0; }
+      h1, h2, h3 { break-after: avoid; color: #173b56; line-height: 1.2; }
+      h1 { font-size: 21pt; margin: 0 0 10pt; }
+      h2 { border-bottom: .6pt solid #9aafbd; font-size: 14pt; margin: 18pt 0 7pt; padding-bottom: 3pt; }
+      h3 { font-size: 11pt; margin: 12pt 0 5pt; }
+      h2#sources { margin-top: 6pt; margin-bottom: 3pt; }
+      h2#sources + ul { margin-top: 0; }
+      p { margin: 0 0 7pt; orphans: 3; widows: 3; }
       section.level2 { overflow: visible; }
-      table { min-width: 0; }
+      table {
+        border-collapse: collapse;
+        break-inside: auto;
+        font-size: 8pt;
+        line-height: 1.25;
+        margin: 7pt 0 12pt;
+        min-width: 0;
+        table-layout: fixed;
+        width: 100%;
+      }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; page-break-inside: avoid; }
+      th, td {
+        border: .45pt solid #aab8c2;
+        overflow-wrap: anywhere;
+        padding: 3pt 4pt;
+        text-align: left;
+        vertical-align: top;
+      }
+      th { background: #e9f0f4; color: #173b56; font-weight: 700; }
+      table th:nth-child(1), table td:nth-child(1) { width: 12%; }
+      table th:nth-child(2), table td:nth-child(2) { width: 27%; }
+      table th:nth-child(3), table td:nth-child(3) { width: 22%; }
+      table th:nth-child(4), table td:nth-child(4) { width: 39%; }
+      h2#selected-classical-quotations-by-chapter ~ table { font-size: 6.8pt; line-height: 1.2; }
+      h2#selected-classical-quotations-by-chapter ~ table th:nth-child(1),
+      h2#selected-classical-quotations-by-chapter ~ table td:nth-child(1) { width: 7%; }
+      h2#selected-classical-quotations-by-chapter ~ table th:nth-child(2),
+      h2#selected-classical-quotations-by-chapter ~ table td:nth-child(2) { width: 21%; }
+      h2#selected-classical-quotations-by-chapter ~ table th:nth-child(3),
+      h2#selected-classical-quotations-by-chapter ~ table td:nth-child(3) { width: 35%; }
+      h2#selected-classical-quotations-by-chapter ~ table th:nth-child(4),
+      h2#selected-classical-quotations-by-chapter ~ table td:nth-child(4) { width: 37%; }
+      code { font-family: inherit; font-size: .95em; }
     }
   </style>
 </head>
@@ -102,9 +154,9 @@ concepts and diagnostic and therapeutic vocabulary, together with its
 named clinical signs and conditions. Page ranges are the book's printed
 page numbers. Terms are grouped where they are principally introduced;
 recurring terms may appear in more than one chapter when their context
-differs. Terms from the book are shown in Traditional Chinese. For
-clinical terms, a common-language equivalent is included in parentheses
-where useful.</p>
+differs. All Chinese entries are in Traditional Chinese. For clinical
+terms, a common-language equivalent is included in parentheses where
+useful.</p>
 <p>Core TCM terms were cross-checked against the supplied Chinese
 classics reference; medical conditions use standard clinical
 translations. The WHO column lists the standard English term, its
@@ -154,6 +206,30 @@ Its Philosophical Basis (pp. 1–32)</h2>
 <td>TCM</td>
 <td>Yin–Yang theory</td>
 <td>陰陽學說</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Opposition of Yin and Yang</td>
+<td>陰陽對立</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Interdependence of Yin and Yang</td>
+<td>陰陽互根</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Mutual consumption and growth of Yin and Yang</td>
+<td>陰陽消長</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Inter-transformation of Yin and Yang</td>
+<td>陰陽轉化</td>
 <td>—</td>
 </tr>
 <tr class="even">
@@ -452,6 +528,30 @@ class="level2">
 </tr>
 <tr class="odd">
 <td>TCM</td>
+<td>Hun (ethereal soul)</td>
+<td>魂</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Po (corporeal soul)</td>
+<td>魄</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Yi (intention)</td>
+<td>意</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Zhi (will)</td>
+<td>志</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
 <td>Pericardium</td>
 <td>心包</td>
 <td>Pericardium — 心包 (WHO p. 8)</td>
@@ -493,16 +593,76 @@ class="level2">
 <td>Sanjiao — 三焦 (WHO p. 18)</td>
 </tr>
 <tr class="even">
+<td>TCM</td>
+<td>Stomach receiving and holding food and drink</td>
+<td>胃主受納</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Stomach rotting and ripening food and drink</td>
+<td>胃主腐熟</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Gallbladder governs decision-making</td>
+<td>膽主決斷</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Small intestine separating clear from turbid</td>
+<td>小腸泌別清濁</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Large intestine passage and conduction</td>
+<td>大腸主傳導</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Bladder Qi transformation</td>
+<td>膀胱氣化</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Root of postnatal Qi</td>
+<td>後天之本</td>
+<td>—</td>
+</tr>
+<tr class="odd">
 <td>TCM/Medical</td>
 <td>Brain</td>
 <td>腦</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM/Medical</td>
 <td>Uterus</td>
 <td>子宮</td>
 <td>Uterus — 女子胞 (WHO p. 19)</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Sperm chamber</td>
+<td>精室</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Chong (Penetrating) vessel</td>
+<td>衝脈</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Ren (Conception) vessel</td>
+<td>任脈</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>TCM</td>
@@ -578,6 +738,42 @@ class="level2">
 </tr>
 <tr class="even">
 <td>Medical</td>
+<td>Esophagus / oesophagus</td>
+<td>食道</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Cardia (stomach inlet)</td>
+<td>賁門</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Pylorus</td>
+<td>幽門</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Cecum</td>
+<td>盲腸</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Ileocecum</td>
+<td>回盲部</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Anus</td>
+<td>肛門</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
 <td>Bone</td>
 <td>骨</td>
 <td>Bone — 骨 (WHO p. 19)</td>
@@ -606,6 +802,36 @@ class="level2">
 <td>舌</td>
 <td>—</td>
 </tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Bile</td>
+<td>膽汁</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Digestion / digestive function</td>
+<td>消化／消化功能</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Defecation</td>
+<td>排便</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Five Delays (in development)</td>
+<td>五遲</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Five Weaknesses / Five Softnesses (in development)</td>
+<td>五軟</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -627,6 +853,30 @@ class="level2">
 <td>Essence</td>
 <td>精</td>
 <td>Essence — 精 (WHO p. 19)</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Reproductive essence</td>
+<td>生殖之精</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Innate Essence</td>
+<td>先天之精</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TCM</td>
+<td>Acquired Essence</td>
+<td>後天之精</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
+<td>Tian-gui (reproductive substance)</td>
+<td>天癸</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>TCM</td>
@@ -2005,369 +2255,381 @@ class="level2">
 </tr>
 <tr class="even">
 <td>TCM</td>
+<td>Weak pulse</td>
+<td>弱脈</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>TCM</td>
 <td>Hollow pulse</td>
 <td>芤脈</td>
 <td>Hollow pulse — 芤脉 (WHO p. 90)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Tympanic pulse</td>
 <td>革脈</td>
 <td>Tympanic pulse — 革脉 (WHO p. 91)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Deep pulse</td>
 <td>沉脈</td>
 <td>Deep pulse — 沉脉 (WHO p. 89)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Firm pulse</td>
 <td>牢脈</td>
 <td>Firm pulse — 牢脉 (WHO p. 91)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Sunken pulse</td>
 <td>伏脈</td>
 <td>Hidden pulse — 伏脉 (WHO p. 91)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Short pulse</td>
 <td>短脈</td>
 <td>Short pulse — 短脉 (WHO p. 90)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Long pulse</td>
 <td>長脈</td>
 <td>Long pulse — 长脉 (WHO p. 90)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Slow pulse</td>
 <td>遲脈</td>
 <td>Slow pulse — 迟脉 (WHO p. 89)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Rapid pulse</td>
 <td>數脈</td>
 <td>Rapid pulse — 数脉 (WHO p. 89)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Swift pulse</td>
 <td>疾脈</td>
 <td>Racing pulse — 疾脉 (WHO p. 92)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Boiling-bubbles pulse</td>
 <td>釜沸脈</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Leaky-roof pulse</td>
 <td>屋漏脈</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Hurried pulse</td>
 <td>促脈</td>
 <td>Skipping pulse — 促脉 (WHO p. 91)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Hesitant pulse</td>
 <td>結脈</td>
 <td>Hesitant pulse — 涩脉 (WHO p. 90)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Intermittent pulse</td>
 <td>代脈</td>
 <td>Regularly intermittent pulse — 代脉 (WHO p. 91)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Bird-peck pulse</td>
 <td>雀啄脈</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Rope-unraveling pulse</td>
 <td>解索脈</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Surging pulse</td>
 <td>洪脈</td>
 <td>Surging pulse — 洪脉 (WHO p. 89)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Threadlike pulse</td>
 <td>細脈</td>
 <td>Thready pulse — 细脉 (WHO p. 89)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Slippery pulse</td>
 <td>滑脈</td>
 <td>Slippery pulse — 滑脉 (WHO p. 90)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Impeded pulse</td>
 <td>澀脈</td>
 <td>Hesitant pulse — 涩脉 (WHO p. 90)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Taut pulse</td>
 <td>弦脈</td>
 <td>Wiry pulse — 弦脉 (WHO p. 90)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TCM</td>
 <td>Tight pulse</td>
 <td>緊脈</td>
 <td>Tight pulse — 紧脉 (WHO p. 90)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>TCM</td>
 <td>Even / normal pulse</td>
 <td>平脈</td>
 <td>Normal pulse — 平脉 (WHO p. 88)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Fever</td>
 <td>發熱（發燒）</td>
 <td>Fever — 发热 (WHO p. 312)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Chills / cold aversion</td>
 <td>寒顫／惡寒</td>
 <td>Chills — 寒战 (WHO p. 69); Aversion to cold — 恶寒 (WHO p. 69)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Alternating chills and fever</td>
 <td>寒熱往來</td>
 <td>Alternating fever and chills — 寒热往来 (WHO p. 71)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Spontaneous perspiration</td>
 <td>自汗</td>
 <td>Spontaneous sweating — 自汗 (WHO p. 71)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Night sweats</td>
 <td>盜汗</td>
 <td>Night sweats — 盗汗 (WHO p. 242)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Cold sweats</td>
 <td>冷汗</td>
 <td>Cold sweats — 冷汗 (WHO p. 71)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Headache</td>
 <td>頭痛</td>
 <td>Headache — 头痛 (WHO p. 313)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Dizziness / vertigo</td>
 <td>頭暈／眩暈</td>
 <td>Vertigo — 眩晕 (WHO p. 313)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Tinnitus</td>
 <td>耳鳴</td>
 <td>Tinnitus — 耳鸣 (WHO p. 315)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Blurred vision</td>
 <td>視物模糊</td>
 <td>Blurred vision — 目眩 (WHO p. 77)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Red eyes</td>
 <td>目赤</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Cough</td>
 <td>咳嗽</td>
 <td>Cough — 咳嗽 (WHO p. 316)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Sputum / phlegm</td>
 <td>痰</td>
 <td>Phlegm — 痰 (WHO p. 29)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Shortness of breath</td>
 <td>氣短</td>
 <td>Shortness of breath — 短气 (WHO p. 67)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Dyspnea / labored breathing</td>
 <td>呼吸困難／呼吸費力</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Chest tightness</td>
 <td>胸悶</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Chest pain</td>
 <td>胸痛</td>
 <td>Chest pain — 胸痛 (WHO p. 317)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Precordial pain</td>
 <td>心前區痛</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Palpitations</td>
 <td>心悸</td>
 <td>Palpitations — 心悸 (WHO p. 317)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
-<td>Flank pain</td>
+<td>Flank / subcostal pain</td>
 <td>脅痛</td>
 <td>Pain in the subcostal region — 胁痛 (WHO p. 319)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Abdominal pain</td>
 <td>腹痛</td>
 <td>Abdominal pain — 腹痛 (WHO p. 319)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Abdominal distention</td>
 <td>腹脹</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Epigastric fullness / pain</td>
 <td>胃脘脹滿／胃脘痛</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Nausea</td>
 <td>噁心</td>
 <td>Nausea — 恶心 (WHO p. 78)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Vomiting</td>
 <td>嘔吐</td>
 <td>Vomiting — 呕吐 (WHO p. 318)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Hematemesis</td>
 <td>吐血</td>
 <td>Vomiting blood — 吐血 (WHO p. 79)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Hemoptysis</td>
 <td>咯血（咳血）</td>
 <td>Expectoration of blood — 咯血 (WHO p. 316)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Epistaxis</td>
 <td>鼻衄（流鼻血）</td>
 <td>Nosebleed — 鼻衄 (WHO p. 315)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Hiccup</td>
 <td>呃逆</td>
 <td>Hiccups — 呃逆 (WHO p. 68)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Eructation / belching</td>
 <td>噯氣</td>
 <td>Burping — 嗳气 (WHO p. 68)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Acid reflux</td>
 <td>反酸</td>
 <td>Regurgitation — 泛酸 (WHO p. 79)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Halitosis</td>
 <td>口臭</td>
 <td>Bad breath — 口臭 (WHO p. 68)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Poor appetite / anorexia</td>
 <td>食慾不振</td>
 <td>Poor appetite — 纳呆 (WHO p. 78)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Thirst</td>
 <td>口渴</td>
 <td>Thirst — 口渴 (WHO p. 79)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Excessive thirst / polydipsia</td>
 <td>多飲</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Excessive hunger / polyphagia</td>
 <td>多食</td>
 <td>Excessive hunger — 食亦 (WHO p. 223)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Dry mouth</td>
 <td>口乾</td>
 <td>Dry mouth — 口干 (WHO p. 79)</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Bitter taste</td>
+<td>口苦</td>
+<td>—</td>
 </tr>
 <tr class="odd">
 <td>Medical</td>
@@ -2391,6 +2653,18 @@ class="level2">
 <td>Medical</td>
 <td>Sore throat</td>
 <td>咽痛</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Dry throat</td>
+<td>咽乾</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Tongue ulcer / oral ulcer</td>
+<td>舌潰瘍／口腔潰瘍</td>
 <td>—</td>
 </tr>
 <tr class="odd">
@@ -2437,6 +2711,18 @@ class="level2">
 </tr>
 <tr class="even">
 <td>Medical</td>
+<td>Watery stool</td>
+<td>水樣便</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Undigested food in stool</td>
+<td>完穀不化</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
 <td>Dysentery</td>
 <td>痢疾</td>
 <td>Dysentery — 大瘕泄 (WHO p. 222)</td>
@@ -2455,14 +2741,14 @@ class="level2">
 </tr>
 <tr class="odd">
 <td>Medical</td>
-<td>Dysuria</td>
-<td>排尿困難</td>
+<td>Dysuria / painful urination</td>
+<td>排尿困難／尿痛</td>
 <td>—</td>
 </tr>
 <tr class="even">
 <td>Medical</td>
-<td>Oliguria</td>
-<td>少尿</td>
+<td>Oliguria / scanty urination</td>
+<td>少尿／小便短少</td>
 <td>—</td>
 </tr>
 <tr class="odd">
@@ -2485,63 +2771,75 @@ class="level2">
 </tr>
 <tr class="even">
 <td>Medical</td>
+<td>Urinary urgency</td>
+<td>尿急</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
 <td>Urinary retention</td>
 <td>尿瀦留</td>
 <td>Urinary retention — 癃闭 (WHO p. 233)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Urinary incontinence</td>
 <td>尿失禁</td>
 <td>Urinary incontinence — 小便不禁 (WHO p. 232)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Fecal incontinence</td>
 <td>大便失禁</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Enuresis</td>
 <td>遺尿</td>
 <td>Enuresis — 遗尿 (WHO p. 232)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Rectal prolapse</td>
 <td>直腸脫垂</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Uterine prolapse</td>
 <td>子宮脫垂</td>
 <td>Prolapsed uterus — 阴挺 (WHO p. 276)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Hematuria</td>
 <td>血尿</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Cloudy urine</td>
 <td>尿液混濁</td>
 <td>Cloudy urine — 尿浊 (WHO p. 321)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Edema</td>
 <td>水腫</td>
 <td>Oedema — 水肿类病 (WHO p. 240)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Ascites</td>
 <td>腹水</td>
 <td>Ascites — 腹水 (WHO p. 320)</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Ankle swelling</td>
+<td>踝部腫脹</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>Medical</td>
@@ -2581,39 +2879,51 @@ class="level2">
 </tr>
 <tr class="even">
 <td>Medical</td>
+<td>Bruising</td>
+<td>瘀斑／瘀青</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
 <td>Purpura</td>
 <td>紫癜</td>
 <td>Purpura — 紫癜病 (WHO p. 239)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Insomnia</td>
 <td>失眠</td>
 <td>Insomnia — 失眠 (WHO p. 314)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Excessive dreaming</td>
 <td>多夢</td>
 <td>Excessive dreaming — 多梦 (WHO p. 82)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Forgetfulness</td>
 <td>健忘</td>
 <td>Forgetfulness — 健忘 (WHO p. 314)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Medical</td>
 <td>Somnolence</td>
 <td>嗜睡</td>
 <td>Somnolence — 嗜睡 (WHO p. 314)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Medical</td>
 <td>Agitation / restlessness</td>
 <td>煩躁</td>
 <td>Restlessness — 烦躁 (WHO p. 75)</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Anxiety</td>
+<td>焦慮</td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>Medical</td>
@@ -2728,6 +3038,18 @@ class="level2">
 <td>Impotence</td>
 <td>陽痿</td>
 <td>Impotence — 阳痿 (WHO p. 288)</td>
+</tr>
+<tr class="odd">
+<td>Medical</td>
+<td>Infertility</td>
+<td>不孕</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Medical</td>
+<td>Lower back and knee soreness / weakness</td>
+<td>腰膝酸軟</td>
+<td>—</td>
 </tr>
 <tr class="odd">
 <td>Medical</td>
@@ -3913,6 +4235,9 @@ related symptoms may also be discussed in other chapters.</li>
 of Chinese Medicine</em> (Zhanwen Liu, ed., 2009).</li>
 <li><em>中醫臨床必讀叢書典藏版</em>, supplied as the Chinese terminology
 reference.</li>
+<li>EN-FCM lecture slides (2026–2027): <em>Yin Yang</em> and <em>Five
+Elements</em> (Week 1), <em>Chinese Fundamentals</em> (Week 2), <em>Six
+Yang Organs in TCM</em> and <em>Extraordinary Fu</em> (Week 3).</li>
 </ul>
 </section>
 </section>
