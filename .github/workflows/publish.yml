@@ -19,6 +19,7 @@ on:
           - "five-elements-interactive-reference.md"
           - "temporary-camera-android-app.md"
           - "private-repo-public-mirror-pattern-for-ai-agents.md"
+          - "learn-a-language-from-screenshots-with-gemini-skills.md"
       run_mode:
         description: 'Select steps to execute'
         required: true

@@ -83,7 +83,7 @@ if path.parts[0] == "_drafts":
         for match in re.finditer(r'^\s+-\s+["\']?([^"\'\s]+)["\']?\s*$', options, re.MULTILINE)
     }
     if path.name not in filenames:
-        print(f"Error: {path} is missing from the publish workflow chooser")
+        print(f"Error: {path} is missing from the publish workflow chooser. Add {path.name} to file_name options in {publish_workflow}.")
         raise SystemExit(1)
 PY
   then
@@ -93,7 +93,7 @@ done
 
 if [ "${FAILED}" -ne 0 ]; then
   echo ""
-  echo "Editorial review check failed. Set grammar_checked and fact_checked to true in the front matter before merging."
+  echo "Editorial review check failed. See the errors above."
   exit 1
 fi
 
