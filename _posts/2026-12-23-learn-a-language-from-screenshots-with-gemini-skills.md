@@ -2,7 +2,7 @@
 layout: post
 title: "Learn a Language from Any Screen with a Gemini Skill"
 categories: blog
-date: 2026-12-03 19:50:00 +01:00
+date: 2026-12-23T00:00:00Z
 tags: [AI, Gemini, language-learning, Android]
 excerpt_separator: <!--more-->
 grammar_checked: true
